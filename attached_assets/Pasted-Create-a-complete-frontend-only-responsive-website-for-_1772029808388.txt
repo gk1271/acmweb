@@ -1,0 +1,62 @@
+Create a complete frontend-only responsive website for the ASIET ACM Student Chapter using React (with Vite for fast setup), Material-UI (MUI v5+ for components like Drawer, Cards, Buttons), CSS modules or styled-components for custom styles, and Framer Motion for smooth scroll-triggered animations, hover effects, and transitions. Use Tailwind CSS via PostCSS if needed for utilities, but prioritize MUI theme with custom overrides. The color scheme must be exactly: primary #011025, secondary #052659, accent #5482B4, light #7EA0C5, highlight #C2E8FF. Implement modern sleek UI with glassmorphism (backdrop-filter: blur(20px), background rgba(255,255,255,0.1-0.3), border 1px solid rgba(255,255,255,0.2), box-shadow subtle glow on hover), neumorphism subtle elements, smooth parallax on hero scroll, particle backgrounds or gradient animations in landing, and eyecatching hover scales/glows (scale 1.05, box-shadow glow with accent color).
+
+Structure & Navigation (Single Page App with sections, smooth scroll via react-scroll or Framer Motion):
+
+Flash/Landing Page (Full viewport hero): Dark gradient bg (#011025 to #052659). Center: Large responsive logo (use img with src="/logo.png" - make all images importable from public folder or src/assets for easy user replacement). Below: H1 "Welcome to ASIET ACM Student Chapter" (glassmorphic card, animate in with fade-up). Below: Tagline "We are a community driven to learn, innovate and lead" (subtle glow text). Below: Large "Explore" button (glassmorphic, hover pulse/glow #5482B4, click scrolls to main section with smooth animation).
+
+Navbar (fixed top, appears after scroll or always visible with fade-in): Left: Small logo. Right: Menu hamburger icon (MUI IconButton). On click: Sliding drawer from right (MUI Drawer, glassmorphic overlay) with menu items: Home (scroll to top), About (scroll to main/about), Membership, Events, Execom, Contact. Items as ListItemButtons with icons (HomeIcon, InfoIcon, etc.), hover glass glow.
+
+Main Section: Bg gradient #052659 to #C2E8FF. Center large logo. Below H1 "ASIET ACM Student Chapter". Below H2 "About Us". Below exact description para (multi-para, glass cards with fade-in stagger animation): "The ACM Student Chapter at ASIET was founded... [full text provided]".
+
+Membership Section (id="membership"): H2 "ACM Paid Membership". Content: Exact text about 1450 bucks, benefits, newsletters, contacts (Nandhana: 123456798, Krishna: 453783626). Use glass cards for benefits list, contact cards clickable (copy phone).
+
+Events Section (id="events"): H2 "Events". Grid of 6 cards (Webspark, Hour of AI, Innovision, Notes in Blood, Cybersecurity and Hacking - responsive 1-3 cols). Each card: Title, mock thumbnail (placeholder images from Unsplash or generate via CSS), "Learn More" button. On click: Modal (MUI Dialog, full screen mobile) with event details (mock: 200-word description per event, e.g., Webspark: "Annual web dev hackathon..."), 5 responsive images carousel (use mock Unsplash URLs like https://unsplash.com/photos/tech/event1, easy to replace), register button.
+
+Execom Section (id="execom"): H2 "Executive Committee". Grid sections:
+
+"EXECOM FACULTY SPONSOR" - Card with mock image (placeholder faculty), name "DR. RAMANI BHAI V".
+
+"EXECOM MENTORS" - Cards: DR. SANJUNA K R, MS. ALSHA THOMAS (mocks).
+
+"EXECOM EXECUTIVE COMMITTEE" - Cards: MEENAKSHI THRIDEEP (Chairperson), MRIDULDEV (Vice), MIDHUN SEEMKUMAR (Secretary), THOBIYAS M BABU (Treasurer).
+
+Continue for Event Coordinators (ROHITH RAJEEVAN etc., 5 names), Tech Team (4), Media (5), Web/Social (5), Membership Chair (2), PR Team (2). Each: Circular avatar image (mocks via https://ui-avatars.com or Unsplash faces), name + designation below, hover flip/zoom.
+
+Contact Section (id="contact"): H2 "Contact Us". Location: "Adi Shankara Institute of Engineering and Technology, Kalady". Phone: "Thobiyas: 123456785" (click to call). Embed Google Maps iframe for Kalady (search coords). Glass contact form (name, email, message, submit console.log).
+
+Tech Stack & Features:
+
+React 18+, Vite template.
+
+MUI: ThemeProvider with custom palette (use exact colors), CssBaseline, components: AppBar, Drawer, Card, Button, Typography, Grid, Modal, IconButton, List.
+
+Framer Motion: Page transitions, scroll triggers (whileInView opacity/scale/y), navbar slide, modal anim, card hovers (scale + glow).
+
+Responsive: MUI Grid/Breakpoints (xs,sm,md,lg,xl), mobile-first.
+
+Glassmorphism: Global CSS vars, MUI sx props: backdropFilter: 'blur(20px)', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '20px'.
+
+Animations: Hero parallax, stagger children in sections, button ripples, drawer slide 300ms ease.
+
+Images: All src="/assets/logo.png", "/assets/member1.jpg" etc. in public/assets folder. Guide user to replace by dropping files.
+
+Footer: Subtle with copyright, social icons.
+
+Output Files: Full code in src/App.jsx (main router/sections), components/ (Navbar, Hero, About, EventsCard, ExecomMember, etc.), theme.js, globals.css (glass vars, Tailwind if used). public/index.html with title "ASIET ACM". package.json with deps.
+
+VSCode Setup Guide (separate README.md):
+
+npx create-vite@latest asiet-acm --template react; cd asiet-acm.
+
+npm install.
+
+npm install @mui/material @emotion/react @emotion/styled @mui/icons-material framer-motion lucide-react (for icons).
+
+npm install react-router-dom react-scroll (if needed).
+
+cp -r your-code/* here.
+
+npm run dev.
+Include screenshots/commands, troubleshooting (Vite proxy if needed), image add: "Drop images in public/assets, update src paths".
+
+Make it production-ready, SEO friendly (meta tags), PWA optional, zero backend (frontend-only). Ultra-modern, fast-loading, accessible (ARIA). Generate full zip/downloadable Replit.
